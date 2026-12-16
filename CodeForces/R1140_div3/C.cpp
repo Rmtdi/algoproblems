@@ -20,6 +20,7 @@ int main(){
             else if(a[i]==1){
                 if(a[i]*x>=a[i-1]){a[i]*=x;f[i]='*';}
                 else {a[i]+=x;f[i]='+';}
+                if(a[i]<a[i-1]) can=false;
             }
             else{
                 long long diff=a[i-1]-a[i];
