@@ -7,8 +7,8 @@ struct node{
 node start,e,o,p;
 vector<int> dx{2,2,1,1,-1,-1,-2,-2};
 vector<int> dy{1,-1,2,-2,2,-2,1,-1};
-char m[10001][10001];
-int dist[10001][10001];
+vector<vector<char>> m;
+vector<vector<int>> dist;
 int bfs(){
     queue<node> q;
     dist[start.x][start.y]=0;
@@ -21,6 +21,7 @@ int bfs(){
         for(int i=0;i<8;i++){
             int nx=cur.x+dx[i],ny=cur.y+dy[i];
             if(nx<1||nx>r||ny<1||ny>l)continue;
+            if(m[nx][ny]=='#')continue;
             if((dx[i]==2||dx[i]==-2)&&m[cur.x+dx[i]/2][cur.y]=='#')continue;
             if((dy[i]==2||dy[i]==-2)&&m[cur.x][cur.y+dy[i]/2]=='#')continue;
             if(dist[nx][ny]!=-1) continue;
@@ -36,8 +37,11 @@ int bfs(){
     return -1;
 }
 int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
     cin >> r >> l;
-    memset(dist, -1, sizeof(dist));
+    m.assign(r+2,vector<char>(l+2));
+    dist.assign(r+1,vector<int>(l+1,-1));
     for(int i=1;i<=r;i++){
         for(int j=1;j<=l;j++){
             char c;
@@ -57,5 +61,5 @@ int main(){
             }
         }
     }
-    cout<<bfs();
+    cout<<bfs()<<'\n';
 }
