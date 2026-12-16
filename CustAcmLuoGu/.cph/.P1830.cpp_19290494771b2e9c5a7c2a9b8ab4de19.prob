@@ -1,0 +1,1 @@
+{"name":"Local: P1830","url":"d:\\Codes\\acm\\P1830.cpp","tests":[{"id":1789643757310,"input":"10 10 2 3\n1 1 5 5\n5 5 10 10\n3 2\n5 5\n7 1\n","output":"Y 1 1\nY 2 2\nN\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Codes\\acm\\P1830.cpp","group":"local","local":true}
